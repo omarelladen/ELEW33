@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDI DE2 — Selecionar Imagem</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            margin: 0;
+            padding: 32px 16px;
+        }
+        .box {
+            max-width: 520px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 28px;
+        }
+        h1 {
+            font-size: 20px;
+            margin: 0 0 6px 0;
+        }
+        .sub {
+            color: #555;
+            font-size: 14px;
+            margin: 0 0 18px 0;
+        }
+        .status {
+            display: inline-block;
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .status.ok {
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #b7dfbf;
+        }
+        .status.wait {
+            background: #fef7e0;
+            color: #8a5300;
+            border: 1px solid #f5dc96;
+        }
+        .error {
+            background: #fce8e6;
+            color: #a50e0e;
+            border: 1px solid #f5c2c0;
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px dashed #aaa;
+            border-radius: 6px;
+            background: #fafafa;
+            margin-bottom: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 11px 16px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            background: #1a73e8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1558b0;
+        }
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Acelerador de PDI — Altera DE2</h1>
+        <p class="sub">Passo 1 de 2: Selecione uma imagem para fatiar em janelas 3&times;3 e enviar via TCP.</p>
+
+        <div class="status {{ 'ok' if connected else 'wait' }}">
+            {{ status_text }}
+        </div>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <label for="image">Arquivo de imagem:</label>
+            <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/*,.tif,.tiff,.bmp"
+                required
+            >
+            <button type="submit">Continuar para Configurações &rarr;</button>
+        </form>
+
+        <p class="hint">
+            Suporta PNG, JPG, BMP e TIFF. Imagens maiores que {{ max_in_w }}&times;{{ max_in_h }} px
+            serão ajustadas automaticamente para que a saída processada caiba no framebuffer
+            de {{ max_proc_w }}&times;{{ max_proc_h }} da BlockRAM da FPGA.
+        </p>
+    </div>
+</body>
+</html>

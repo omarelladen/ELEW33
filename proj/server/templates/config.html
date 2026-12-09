@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDI DE2 — Configurar e Processar</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            margin: 0;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 940px;
+            margin: 0 auto;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .topbar a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+        .status {
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .status.ok {
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #b7dfbf;
+        }
+        .status.wait {
+            background: #fef7e0;
+            color: #8a5300;
+            border: 1px solid #f5dc96;
+        }
+        .alert {
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .alert.ok {
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #b7dfbf;
+        }
+        .alert.err {
+            background: #fef7e0;
+            color: #7a4a00;
+            border: 1px solid #f5dc96;
+        }
+        .header-dump {
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 6px;
+            color: #444;
+            word-break: break-all;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 370px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 780px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        h2 {
+            font-size: 17px;
+            margin: 0 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .section {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .meta {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .dim-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .dim-row input[type="number"] {
+            width: 90px;
+            padding: 6px 8px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .inline-check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            font-size: 13px;
+            color: #444;
+        }
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+        }
+        .radio-group label {
+            font-weight: normal;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .thresh-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .thresh-row input[type="range"] {
+            flex: 1;
+        }
+        .thresh-row input[type="number"],
+        .shift-input {
+            width: 72px;
+            padding: 6px 8px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        select {
+            width: 100%;
+            padding: 7px 8px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            background: #fff;
+        }
+        .kernel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 72px);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .kernel-grid input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px;
+            text-align: center;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 11px 16px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            background: #1a73e8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background: #1558b0;
+        }
+        .previews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .preview-box {
+            flex: 1 1 240px;
+            text-align: center;
+        }
+        .preview-box h3 {
+            font-size: 14px;
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        .preview-box img {
+            max-width: 100%;
+            max-height: 420px;
+            border: 1px solid #ccc;
+            background: #eee;
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a href="/">&larr; Selecionar outra imagem</a>
+            <div class="status {{ 'ok' if connected else 'wait' }}">
+                {{ status_text }}
+            </div>
+        </div>
+
+        {% if send_msg %}
+        <div class="alert {{ 'ok' if send_ok else 'err' }}">
+            <strong>{{ send_msg }}</strong>
+            {% if header_hex %}
+            <div class="header-dump">
+                Header (15 B): {{ header_hex }} |
+                Saída Avalon/BRAM: {{ proc_w }}&times;{{ proc_h }} px |
+                {{ num_windows }} janelas 3&times;3 ({{ payload_bytes }} B em {{ num_packets }} pacotes)
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="grid">
+            <!-- Coluna de Configuracoes -->
+            <div class="card">
+                <h2>Configurações do Processamento</h2>
+
+                <form action="/process" method="POST">
+                    <input type="hidden" name="img_id" value="{{ img_id }}">
+
+                    <div class="section">
+                        <label>Dimensões de Entrada (máx. {{ max_in_w }}&times;{{ max_in_h }} px)</label>
+                        <div class="meta">
+                            Arquivo: <strong>{{ filename }}</strong>
+                            (original: {{ orig_w }}&times;{{ orig_h }} px)
+                        </div>
+                        <div class="dim-row">
+                            <input
+                                type="number"
+                                id="width"
+                                name="width"
+                                min="{{ min_in }}"
+                                max="{{ max_in_w }}"
+                                value="{{ width }}"
+                                required
+                            >
+                            <span>&times;</span>
+                            <input
+                                type="number"
+                                id="height"
+                                name="height"
+                                min="{{ min_in }}"
+                                max="{{ max_in_h }}"
+                                value="{{ height }}"
+                                required
+                            >
+                            <span>px</span>
+                        </div>
+                        <label class="inline-check">
+                            <input type="checkbox" id="keep_ratio" checked>
+                            Manter proporção
+                        </label>
+                        <div class="hint" id="payload_info">
+                            Saída processada (sem borda): <strong>{{ proc_w }}&times;{{ proc_h }} px</strong>
+                            (máx. {{ max_proc_w }}&times;{{ max_proc_h }} na BRAM)<br>
+                            Envio TCP: {{ num_windows }} janelas 3&times;3 ({{ "%.1f"|format(payload_bytes / 1024) }} KB em {{ num_packets }} pacotes)
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <label>Operação</label>
+                        <div class="radio-group">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="mode"
+                                    value="0"
+                                    {{ 'checked' if mode == 0 else '' }}
+                                    onchange="toggleMode()"
+                                >
+                                Binarização
+                            </label>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="mode"
+                                    value="1"
+                                    {{ 'checked' if mode == 1 else '' }}
+                                    onchange="toggleMode()"
+                                >
+                                Convolução 3&times;3
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Parametros da Binarizacao -->
+                    <div class="section" id="bin_params">
+                        <label for="threshold">Limiar (Threshold: 0 a 255)</label>
+                        <div class="thresh-row">
+                            <input
+                                type="range"
+                                id="threshold_range"
+                                min="0"
+                                max="255"
+                                value="{{ threshold }}"
+                                oninput="document.getElementById('threshold').value = this.value"
+                            >
+                            <input
+                                type="number"
+                                id="threshold"
+                                name="threshold"
+                                min="0"
+                                max="255"
+                                value="{{ threshold }}"
+                                oninput="document.getElementById('threshold_range').value = this.value"
+                            >
+                        </div>
+                        <div class="hint">Pixel central da janela 3&times;3 &gt; limiar &rarr; 255, senão &rarr; 0.</div>
+                    </div>
+
+                    <!-- Parametros da Convolucao 3x3 -->
+                    <div class="section" id="conv_params">
+                        <label for="preset">Filtro Pré-definido</label>
+                        <select id="preset" name="preset" onchange="applyPreset()">
+                            <option value="laplacian" {{ 'selected' if preset == 'laplacian' else '' }}>Laplaciano (Bordas)</option>
+                            <option value="laplacian8" {{ 'selected' if preset == 'laplacian8' else '' }}>Laplaciano 8-vizinhos</option>
+                            <option value="sobel_x" {{ 'selected' if preset == 'sobel_x' else '' }}>Sobel Horizontal</option>
+                            <option value="sobel_y" {{ 'selected' if preset == 'sobel_y' else '' }}>Sobel Vertical</option>
+                            <option value="sharpen" {{ 'selected' if preset == 'sharpen' else '' }}>Nitidez (Sharpen)</option>
+                            <option value="gaussian" {{ 'selected' if preset == 'gaussian' else '' }}>Gaussiano 3x3 (Blur &divide;16)</option>
+                            <option value="box8" {{ 'selected' if preset == 'box8' else '' }}>Média aproximada (&divide;8)</option>
+                            <option value="identity" {{ 'selected' if preset == 'identity' else '' }}>Identidade</option>
+                            <option value="custom" {{ 'selected' if preset == 'custom' else '' }}>Personalizado</option>
+                        </select>
+
+                        <label>Kernel 3&times;3 (int8: -128 a 127)</label>
+                        <div class="kernel-grid">
+                            {% for i in range(9) %}
+                            <input
+                                type="number"
+                                id="k{{ i }}"
+                                name="k{{ i }}"
+                                min="-128"
+                                max="127"
+                                value="{{ kernel[i] }}"
+                                oninput="document.getElementById('preset').value = 'custom'"
+                                required
+                            >
+                            {% endfor %}
+                        </div>
+
+                        <label for="shift">Bit-shift de Normalização (0 a 15)</label>
+                        <input
+                            type="number"
+                            class="shift-input"
+                            id="shift"
+                            name="shift"
+                            min="0"
+                            max="15"
+                            value="{{ shift }}"
+                        >
+                        <div class="hint">Desloca |soma| para a direita (&divide; 2<sup>shift</sup>) antes de saturar e truncar p/ 3 bits na BRAM.</div>
+                    </div>
+
+                    <button type="submit">Fatiar Janelas e Processar na DE2</button>
+                </form>
+            </div>
+
+            <!-- Coluna de Pre-visualizacao -->
+            <div class="card">
+                <h2>Pré-visualização</h2>
+                <div class="previews">
+                    <div class="preview-box">
+                        <h3>Entrada ({{ width }}&times;{{ height }} px)</h3>
+                        <img src="{{ preview_src }}" alt="Pre-visualizacao em tons de cinza">
+                    </div>
+
+                    {% if result_src %}
+                    <div class="preview-box">
+                        <h3>Saída na BRAM 3-bit ({{ proc_w }}&times;{{ proc_h }} px)</h3>
+                        <img src="{{ result_src }}" alt="Previa do processamento na BlockRAM">
+                        <div class="hint" style="margin-top: 8px;">
+                            <a href="{{ result_src }}" download="saida_de2_{{ proc_w }}x{{ proc_h }}.png">Baixar saída (.png)</a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const origRatio = {{ orig_w }} / {{ orig_h }};
+        const minIn = {{ min_in }};
+        const maxInW = {{ max_in_w }};
+        const maxInH = {{ max_in_h }};
+        const maxProcW = {{ max_proc_w }};
+        const maxProcH = {{ max_proc_h }};
+        const winsPerPkt = {{ wins_per_pkt }};
+
+        const PRESETS = {
+            laplacian:  { k: [ 0,  1,  0,  1, -4,  1,  0,  1,  0], shift: 0 },
+            laplacian8: { k: [ 1,  1,  1,  1, -8,  1,  1,  1,  1], shift: 0 },
+            sobel_x:    { k: [-1,  0,  1, -2,  0,  2, -1,  0,  1], shift: 0 },
+            sobel_y:    { k: [-1, -2, -1,  0,  0,  0,  1,  2,  1], shift: 0 },
+            sharpen:    { k: [ 0, -1,  0, -1,  5, -1,  0, -1,  0], shift: 0 },
+            gaussian:   { k: [ 1,  2,  1,  2,  4,  2,  1,  2,  1], shift: 4 },
+            box8:       { k: [ 1,  1,  1,  1,  0,  1,  1,  1,  1], shift: 3 },
+            identity:   { k: [ 0,  0,  0,  0,  1,  0,  0,  0,  0], shift: 0 }
+        };
+
+        function toggleMode() {
+            const isConv = document.querySelector('input[name="mode"]:checked').value === "1";
+            document.getElementById("bin_params").style.display = isConv ? "none" : "block";
+            document.getElementById("conv_params").style.display = isConv ? "block" : "none";
+        }
+
+        function applyPreset() {
+            const name = document.getElementById("preset").value;
+            if (!PRESETS[name]) return;
+            PRESETS[name].k.forEach((v, idx) => {
+                document.getElementById("k" + idx).value = v;
+            });
+            document.getElementById("shift").value = PRESETS[name].shift;
+        }
+
+        function updatePayloadInfo() {
+            const w = Math.max(minIn, parseInt(document.getElementById("width").value || "3", 10));
+            const h = Math.max(minIn, parseInt(document.getElementById("height").value || "3", 10));
+            const pw = Math.max(1, w - 2);
+            const ph = Math.max(1, h - 2);
+            const wins = pw * ph;
+            const bytes = wins * 9;
+            const pkts = Math.ceil(wins / winsPerPkt);
+            document.getElementById("payload_info").innerHTML =
+                "Saída processada (sem borda): <strong>" + pw + "&times;" + ph + " px</strong> " +
+                "(máx. " + maxProcW + "&times;" + maxProcH + " na BRAM)<br>" +
+                "Envio TCP: " + wins + " janelas 3&times;3 (" + (bytes / 1024).toFixed(1) +
+                " KB em " + pkts + " pacotes)";
+        }
+
+        document.getElementById("width").addEventListener("input", function () {
+            const w = Math.min(maxInW, Math.max(minIn, parseInt(this.value || "3", 10)));
+            if (document.getElementById("keep_ratio").checked) {
+                let h = Math.round(w / origRatio);
+                if (h > maxInH) {
+                    h = maxInH;
+                    this.value = Math.max(minIn, Math.round(h * origRatio));
+                }
+                document.getElementById("height").value = Math.max(minIn, h);
+            }
+            updatePayloadInfo();
+        });
+
+        document.getElementById("height").addEventListener("input", function () {
+            const h = Math.min(maxInH, Math.max(minIn, parseInt(this.value || "3", 10)));
+            if (document.getElementById("keep_ratio").checked) {
+                let w = Math.round(h * origRatio);
+                if (w > maxInW) {
+                    w = maxInW;
+                    this.value = Math.max(minIn, Math.round(w / origRatio));
+                }
+                document.getElementById("width").value = Math.max(minIn, w);
+            }
+            updatePayloadInfo();
+        });
+
+        toggleMode();
+    </script>
+</body>
+</html>
