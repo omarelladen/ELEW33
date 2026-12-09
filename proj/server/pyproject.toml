@@ -1,0 +1,13 @@
+[project]
+name = "elew33-pdi-server"
+version = "0.1.0"
+description = "Servidor FastAPI + TCP para envio de imagens e parametros de PDI para a placa Altera DE2 (Nios II)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "jinja2>=3.1.0",
+    "numpy>=1.24.0",
+    "opencv-python-headless>=4.8.0",
+    "python-multipart>=0.0.9",
+    "uvicorn>=0.27.0",
+]
