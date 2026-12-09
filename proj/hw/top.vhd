@@ -266,9 +266,9 @@ begin
 
             if chipselect='1' and write_en='1' then
                 case add is
-                    when "00" =>
+                    when "00" =>  -- REG_CFG_OFFSET
                         case writedata(31 downto 24) is
-                            when x"00" =>
+                            when x"00" =>  -- CFG_CTRL_ID
                                 s_mode      <= writedata(0);
                                 s_threshold <= writedata(15 downto 8);
                                 s_shift     <= writedata(19 downto 16);
@@ -276,22 +276,22 @@ begin
                                     s_addr_cnt <= 0;  -- reset opcional do ponteiro BRAM
                                 end if;
 
-                            when x"01" =>
+                            when x"01" =>  -- CFG_KERNEL_ROW0_ID
                                 s_k00 <= writedata(7  downto 0);
                                 s_k01 <= writedata(15 downto 8);
                                 s_k02 <= writedata(23 downto 16);
 
-                            when x"02" =>
+                            when x"02" =>  -- CFG_KERNEL_ROW1_ID
                                 s_k10 <= writedata(7  downto 0);
                                 s_k11 <= writedata(15 downto 8);
                                 s_k12 <= writedata(23 downto 16);
 
-                            when x"03" =>
+                            when x"03" =>  -- CFG_KERNEL_ROW2_ID
                                 s_k20 <= writedata(7  downto 0);
                                 s_k21 <= writedata(15 downto 8);
                                 s_k22 <= writedata(23 downto 16);
 
-                            when x"04" =>
+                            when x"04" =>  -- CFG_WIDTH_ID
                                 -- Largura da imagem processada (1..330) + zera ponteiro BRAM
                                 v_dim := to_integer(unsigned(writedata(15 downto 0)));
                                 if v_dim < 1 then
@@ -303,7 +303,7 @@ begin
                                 end if;
                                 s_addr_cnt <= 0;
 
-                            when x"05" =>
+                            when x"05" =>  -- CFG_HEIGHT_ID
                                 -- Altura da imagem processada (1..330) + zera ponteiro BRAM
                                 v_dim := to_integer(unsigned(writedata(15 downto 0)));
                                 if v_dim < 1 then
@@ -319,17 +319,17 @@ begin
                                 null;
                         end case;
 
-                    when "01" =>
+                    when "01" =>  -- REG_WIN_ROW0_OFFSET
                         s_p00 <= writedata(7  downto 0);
                         s_p01 <= writedata(15 downto 8);
                         s_p02 <= writedata(23 downto 16);
 
-                    when "10" =>
+                    when "10" =>  -- REG_WIN_ROW1_OFFSET
                         s_p10 <= writedata(7  downto 0);
                         s_p11 <= writedata(15 downto 8);
                         s_p12 <= writedata(23 downto 16);
 
-                    when "11" =>
+                    when "11" =>  -- REG_WIN_ROW2_OFFSET
                         s_p20       <= writedata(7  downto 0);
                         s_p21       <= writedata(15 downto 8);
                         s_p22       <= writedata(23 downto 16);
