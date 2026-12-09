@@ -1,5 +1,4 @@
 -- DE2
--- Avalon Slave (1 byte/pixel grayscale -> 3 bits) + VGA 640x480 @ 60 Hz
 
 library ieee;
 use ieee.std_logic_1164.all;
