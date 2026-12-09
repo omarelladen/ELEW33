@@ -1,3 +1,4 @@
+-- https://embarcados.com.br/controlador-vga-parte-2/
 -- Controlador de sincronismo VGA 800x600 @ 72 Hz (clock = 50 MHz da DE2)
 
 library ieee;
