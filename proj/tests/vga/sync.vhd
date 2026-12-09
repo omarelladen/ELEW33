@@ -89,7 +89,7 @@ begin
                      s_hcount_prior+1;
 
     -- Vertical counter (reset after 666 clks, when a line ends)
-    s_vcount_next <= (others => '0') when s_v_cmp4='1' else
+    s_vcount_next <= (others => '0')   when s_v_cmp4='1' else
                      s_vcount_prior+1  when s_h_cmp4='1' else
                      s_vcount_prior;
 
