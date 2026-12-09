@@ -76,7 +76,7 @@ begin
                 s_init_x    <= 0;
                 s_init_y    <= 0;
             elsif s_init_done='0' then  -- intial content
-                -- Bars
+                -- Color bars
                 if    s_init_x < (c_fb_w*1)/8 then v_init_rgb := "000";
                 elsif s_init_x < (c_fb_w*2)/8 then v_init_rgb := "001";
                 elsif s_init_x < (c_fb_w*3)/8 then v_init_rgb := "010";
@@ -142,6 +142,7 @@ begin
         end if;
     end process;
 
+    -- Bit replication (3 to 10 bits)
     s_pixel_dac <= s_data & s_data & s_data & s_data(2) when (fr_on='1' and
                                                               s_fb_on_d='1' )
                     else (others => '0');
